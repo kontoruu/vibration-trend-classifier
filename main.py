@@ -1,11 +1,11 @@
-import json,os,statistics as s
-e=os.getenv;I=e('MAKEFUN_INPUT_DIR','/input');O=e('MAKEFUN_OUTPUT_DIR','/output')
+import json,os
+I='/input';O='/output'
 f=os.listdir(I)[0];d=json.load(open(I+'/'+f))
 a=[(x,y)for x,y in zip(*d.values())if y>.15]
 D='insufficient_data';L=D;o=None
 N=len(a)
 if N>14 and a[-1][0]-a[0][0]>13:
- ts,vs=zip(*a);m=s.median
+ ts,vs=zip(*a);m=lambda x:sorted(x)[len(x)//2]
  w=sorted(vs);b,c=w[N//4],w[9*N//10]
  if c/b<1.18:
   k=0
