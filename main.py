@@ -10,10 +10,10 @@ if N>14 and a[-1][0]>a[0][0]+13:
  if c/b<1.18:
   k=0
   while vs[-1-k]>1.3*b:k+=1
-  if 2<=k<=5 and 2*ts[-1]-ts[-k-1]-ts[-k]<14:L=D
+  if 1<k<6 and 2*ts[-1]-ts[-k-1]-ts[-k]<14:L=D
   else:L='no_change'
  else:
   T=b*max(1.18,min(1.25,(c/b)**.5));J=next((i for i in range(10,N-4)if m(vs[i:i+5])>T),N//2)
-  p=vs[J:];q=len(p)//4 or 1;r=m(p[-q:])/m(p[:q]);o=ts[J]
-  L=['step_stable','spike_recovery','sustained_rise'][(r<.8)+2*(r>1.4)]
+  q=(N-J)//4 or 1;r=m(vs[-q:])/m(vs[J:J+q]);o=ts[J]
+  L=['step_stable','spike_recovery','sustained_rise'][(r<.8)+(r>1.4)*2]
 json.dump({'label':L,'onset_time':o},open(O+'/'+f[:-2]+'out','w'))
